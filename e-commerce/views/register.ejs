@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register | Ganesh Cafe</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      animation: gradientShift 8s infinite alternate ease-in-out;
+    }
+
+    @keyframes gradientShift {
+      0% { background: linear-gradient(135deg, #667eea, #764ba2); }
+      100% { background: linear-gradient(135deg, #43cea2, #185a9d); }
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 40px 50px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      color: white;
+      width: 380px;
+      transition: 0.3s ease;
+    }
+
+    .container:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    }
+
+    .container h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      letter-spacing: 1px;
+    }
+
+    .form-group {
+      position: relative;
+      margin-bottom: 25px;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 12px 10px;
+      font-size: 16px;
+      color: white;
+      border: none;
+      border-bottom: 2px solid #ddd;
+      background: transparent;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    .form-group select option {
+      color: black;
+    }
+
+    .form-group label {
+      position: absolute;
+      top: 12px;
+      left: 10px;
+      color: #ddd;
+      pointer-events: none;
+      transition: 0.3s ease all;
+    }
+
+    .form-group input:focus ~ label,
+    .form-group input:valid ~ label,
+    .form-group select:focus ~ label,
+    .form-group select:valid ~ label {
+      top: -10px;
+      left: 5px;
+      font-size: 13px;
+      color: #00eaff;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-bottom-color: #00eaff;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      color: white;
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: linear-gradient(135deg, #0072ff, #00c6ff);
+      transform: translateY(-2px);
+    }
+
+    .login-link {
+      margin-top: 20px;
+      text-align: center;
+      color: #eee;
+      font-size: 14px;
+    }
+
+    .login-link a {
+      color: #00eaff;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .login-link a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🛍️ Create Account</h2>
+    <form action="/e-commerce/register" method="POST">
+      <div class="form-group">
+        <input type="text" name="username" id="username" required />
+        <label for="username">Username</label>
+      </div>
+
+      <div class="form-group">
+        <input type="email" name="email" id="email" required />
+        <label for="email">Email</label>
+      </div>
+
+      <div class="form-group">
+        <input type="password" name="password" id="password" required />
+        <label for="password">Password</label>
+      </div>
+
+      <div class="form-group">
+        <input type="tel" name="phone" id="phone" pattern="[0-9]{10}" required />
+        <label for="phone">Phone Number</label>
+      </div>
+
+      <button type="submit">Register</button>
+    </form>
+
+    <div class="login-link">
+      Already have an account? <a href="/e-commerce">Login</a>
+    </div>
+  </div>
+</body>
+</html>

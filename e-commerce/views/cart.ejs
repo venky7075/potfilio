@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Cart</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: #f3f4f6;
+    }
+
+    /* ===== Navbar ===== */
+    nav {
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    nav h1 {
+      font-size: 22px;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* ===== Cart Section ===== */
+    .cart-container {
+      max-width: 1000px;
+      margin: 50px auto;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      padding: 30px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 30px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 15px;
+      text-align: center;
+    }
+
+    th {
+      background: #2575fc;
+      color: white;
+      border-radius: 8px 8px 0 0;
+    }
+
+    tr:nth-child(even) {
+      background: #f9f9f9;
+    }
+
+    tr:hover {
+      background: #eef2ff;
+    }
+
+    td img {
+      width: 70px;
+      height: 70px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    .quantity-input {
+      width: 60px;
+      padding: 5px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    button {
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: linear-gradient(135deg, #2575fc, #6a11cb);
+      transform: scale(1.05);
+    }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 30px;
+    }
+
+    .total {
+      font-size: 20px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .empty-cart {
+      text-align: center;
+      font-size: 18px;
+      color: #666;
+      padding: 40px;
+    }
+
+    .back-btn {
+      background: gray;
+    }
+
+    .back-btn:hover {
+      background: #555;
+    }
+
+    @media (max-width: 768px) {
+      table, thead, tbody, th, td, tr {
+        display: block;
+      }
+
+      th {
+        display: none;
+      }
+
+      td {
+        text-align: right;
+        padding-left: 50%;
+        position: relative;
+      }
+
+      td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 15px;
+        width: 45%;
+        text-align: left;
+        font-weight: bold;
+        color: #333;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Navbar ===== -->
+  <nav>
+    <h1>🛒 Your Cart</h1>
+    <div class="nav-links">
+      <a href="/e-commerce/products">🏠 Home</a>
+      <a href="/e-commerce/logout">🚪 Logout</a>
+    </div>
+  </nav>
+
+  <!-- ===== Cart Section ===== -->
+  <div class="cart-container">
+    <h2>Your Shopping Cart</h2>
+
+    <% if (cartItems.length === 0) { %>
+      <p class="empty-cart">Your cart is empty 😢</p>
+      <div style="text-align: center;">
+        <a href="/e-commerce/products"><button>⬅️ Continue Shopping</button></a>
+      </div>
+    <% } else { %>
+      <table>
+        <thead>
+          <tr>
+            <th>Image</th>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Total</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% cartItems.forEach(item => { %>
+            <tr>
+              <td data-label="Image"><img src="<%= item.productId.image %>" alt="<%= item.productId.name %>"></td>
+              <td data-label="Product"><%= item.productId.name %></td>
+              <td data-label="Price">₹<%= item.productId.price.toFixed(2) %></td>
+              <td data-label="Quantity">
+                <form action="/e-commerce/cart/update/<%= item.productId._id %>" method="POST">
+                  <input type="number" name="quantity" value="<%= item.quantity %>" min="1" class="quantity-input">
+                  <button type="submit">Update</button>
+                </form>
+              </td>
+              <td data-label="Total">₹<%= (item.productId.price * item.quantity).toFixed(2) %></td>
+              <td data-label="Actions">
+                <form action="/e-commerce/cart/remove/<%= item.productId._id %>" method="POST">
+                  <button type="submit">❌ Remove</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+
+      <div class="actions">
+        <div class="total">Total: ₹<%= total.toFixed(2) %></div>
+        <div>
+          <form action="/e-commerce/cart/clear" method="POST" style="display:inline;">
+            <button type="submit" class="back-btn">🗑️ Clear Cart</button>
+          </form>
+          <button onclick="alert('✅ Order placed successfully! (Demo)')">💳 Checkout</button>
+        </div>
+      </div>
+    <% } %>
+  </div>
+</body>
+</html>

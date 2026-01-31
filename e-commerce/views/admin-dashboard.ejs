@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | Ganesh Cafe Store</title>
+  <style>
+    * { box-sizing: border-box; font-family: "Poppins", sans-serif; }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .dashboard {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      padding: 50px 70px;
+      text-align: center;
+      animation: fadeIn 0.3s ease-in-out;
+      width: 350px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    h1 { color: #333; margin-bottom: 50px; }
+
+    .btn-group { display: flex; flex-direction: column; gap: 20px; }
+
+    .btn { width: 100%; border: none; padding: 15px; border-radius: 10px;
+      font-size: 16px; font-weight: 500; cursor: pointer; color: white;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+
+    .add-btn { background: linear-gradient(135deg, #28a745, #34d058); }
+    .manage-btn { background: linear-gradient(135deg, #007bff, #00c6ff); }
+    .logout-btn { background: linear-gradient(135deg, #ff4b1f, #ff9068); }
+
+    footer { margin-top: 40px; color: #777; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="dashboard">
+    <h1>Welcome, Admin 👋</h1>
+    <div class="btn-group">
+      <!-- Navigate to Add Product Page -->
+      <form method="post" action="/e-commerce/admin/add-product">
+        <button type="submit" class="btn add-btn">➕ Add Product</button>
+      </form>
+
+      <!-- Navigate to Manage Products Page -->
+      <form method="get" action="/e-commerce/admin/manageproducts">
+        <button type="submit" class="btn manage-btn">📦 Manage Products</button>
+      </form>
+
+      <!-- Logout -->
+      <form method="get" action="/e-commerce/logout">
+        <button type="submit" class="btn logout-btn">🚪 Logout</button>
+      </form>
+    </div>
+    <footer>© 2025 Ganesh Cafe Store</footer>
+  </div>
+</body>
+</html>

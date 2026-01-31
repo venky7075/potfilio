@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edit Product | Ganesh Cafe Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+    body {
+      margin: 0;
+      background: #f4f6fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      width: 420px;
+      padding: 40px 35px;
+      animation: fadeIn 0.4s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-weight: 600;
+      color: #333;
+      font-size: 24px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    label {
+      font-weight: 500;
+      color: #555;
+      margin-bottom: 5px;
+    }
+
+    input, textarea {
+      padding: 12px 15px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+      transition: all 0.3s;
+      width: 100%;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #2575fc;
+      outline: none;
+      box-shadow: 0 0 6px rgba(37, 117, 252, 0.3);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .current-img {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .current-img img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+    }
+
+    .btn {
+      padding: 14px 0;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 16px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      color: white;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #28a745, #34d058);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #34d058, #28a745);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(135deg, #007bff, #00c6ff);
+    }
+
+    .btn-secondary:hover {
+      background: linear-gradient(135deg, #00c6ff, #007bff);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .messages {
+      text-align: center;
+      margin-bottom: 10px;
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    .messages.success { color: #28a745; }
+    .messages.error { color: #ff4b1f; }
+
+    @media(max-width: 480px){
+      .container { width: 90%; padding: 30px 20px; }
+      h2 { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Edit Product</h2>
+    <form action="/e-commerce/admin/update-product/<%= product._id %>?_method=put" method="POST" enctype="multipart/form-data">
+      <div>
+        <label for="name">Product Name</label>
+        <input type="text" id="name" name="name" value="<%= product.name %>" required>
+      </div>
+
+      <div>
+        <label for="description">Description</label>
+        <textarea id="description" name="description" required><%= product.description %></textarea>
+      </div>
+
+      <div>
+        <label for="price">Price (₹)</label>
+        <input type="number" id="price" name="price" value="<%= product.price %>" step="0.01" required>
+      </div>
+
+      <div class="current-img">
+        <img src="<%= product.image %>" alt="<%= product.name %>">
+      </div>
+
+      <div>
+        <label for="image">Change Image (optional)</label>
+        <input type="file" id="image" name="image" accept="image/*">
+      </div>
+
+      <button type="submit" class="btn btn-primary">💾 Update Product</button>
+      <button type="button" class="btn btn-secondary" onclick="location.href='/e-commerce/admin/products'">← Back to Manage Products</button>
+    </form>
+  </div>
+
+</body>
+</html>
